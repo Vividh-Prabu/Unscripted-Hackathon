@@ -35,6 +35,10 @@ class PainadReading(BaseModel):
 def health() -> dict[str, str]:
     return {"status": "ok"}
 
+@app.get("/api/latest")
+def get_latest_event() -> dict:
+    return {"event": SHIFT_EVENTS[-1] if SHIFT_EVENTS else None}
+
 
 @app.post("/api/pain-event")
 def record_pain_event(reading: PainadReading, force_summary: bool = False) -> dict:
