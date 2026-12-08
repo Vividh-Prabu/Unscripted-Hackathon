@@ -1,155 +1,450 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Caregiver Dashboard — Unscripted '26</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bed 04: Non-Verbal Patient | PAINAD Live Monitor</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'alabaster-cream': '#F4EFE6',
+            'pure-ivory': '#FAF7F2',
+            'warm-sand': '#E2DBD0',
+            'slate-petrol': '#2C4650',
+            'ochre-amber': '#C88A3B',
+            'burnt-terracotta': '#B0653B',
+            'oxblood-crimson': '#8B1E29',
+          },
+          borderRadius: {
+            'block': '6px',
+            'sm': '10px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '20px',
+            'gutter-xl': '24px',
+            'rail-width': '64px',
+          },
+          fontFamily: {
+            'headline': ['"Newsreader"', 'serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'metric': ['"JetBrains Mono"', 'monospace'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+          fontSize: {
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+            'metric-xl': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '700' }],
+            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
-    :root { font-family: system-ui, -apple-system, sans-serif; color-scheme: dark; }
-    body { margin: 0; padding: 24px; background: #0f172a; color: #e2e8f0; max-width: 1000px; margin-inline: auto; }
-    h1 { margin: 0 0 6px; font-size: 1.4rem; }
-    .sub { color: #94a3b8; margin-bottom: 20px; font-size: 0.9rem; }
-    .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; }
-    .feed { width: 100%; border-radius: 8px; background: #020617; aspect-ratio: 4/3; object-fit: cover; display: block; }
-    .score-box { display: flex; align-items: baseline; gap: 12px; margin: 12px 0; }
-    .score { font-size: 2.4rem; font-weight: 700; }
-    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; background: #334155; }
-    .sev-none { background: #14532d; color: #86efac; }
-    .sev-mild { background: #713f12; color: #fde047; }
-    .sev-moderate { background: #7c2d12; color: #fdba74; }
-    .sev-severe { background: #7f1d1d; color: #fca5a5; }
-    .domain { display: flex; justify-content: space-between; font-size: 0.9rem; padding: 6px 0; border-bottom: 1px solid #334155; }
-    .domain:last-child { border-bottom: none; }
-    button { background: #3b82f6; color: white; border: none; border-radius: 8px; padding: 8px 12px; cursor: pointer; font-weight: 600; margin-right: 6px; margin-bottom: 6px; }
-    button.sec { background: #475569; }
-    button.warn { background: #ea580c; }
-    button.danger { background: #dc2626; }
-    pre { background: #0f172a; padding: 12px; border-radius: 8px; white-space: pre-wrap; font-size: 0.85rem; border: 1px solid #334155; }
-    .alert { background: #1e1b4b; border-left: 4px solid #818cf8; padding: 10px 12px; border-radius: 6px; margin-top: 10px; font-size: 0.92rem; }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
   </style>
 </head>
-<body>
-  <h1>Unscripted '26 — Caregiver Live Monitor</h1>
-  <div class="sub">
-    Backend: <code>http://127.0.0.1:8000</code> · <span id="status">Checking...</span> ·
-    Patient Camera Link: <a href="patient.html" target="_blank" style="color:#60a5fa;">Open Patient Node</a>
+<body class="bg-alabaster-cream text-slate-petrol font-body antialiased">
+
+  <div class="min-h-screen flex bg-alabaster-cream">
+
+    <!-- Slim Left Navigation Rail (64px wide, #2C4650) -->
+    <aside class="w-rail-width shrink-0 min-h-screen bg-slate-petrol text-alabaster-cream flex flex-col items-center py-6 justify-between" aria-label="Primary Ward Navigation">
+      <div class="flex flex-col items-center gap-6">
+        <div class="w-10 h-10 rounded-sm border border-alabaster-cream/25 flex items-center justify-center font-mono text-mono-sm text-alabaster-cream" aria-label="PAINAD Telemetry">
+          P4
+        </div>
+
+        <nav class="flex flex-col items-center gap-3" aria-label="Console Views">
+          <a href="./index.html" aria-label="Live Ward Monitor" aria-current="page" title="Live Ward Monitor" class="w-10 h-10 rounded-sm bg-alabaster-cream text-slate-petrol flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitor_heart</span>
+          </a>
+
+          <a href="./patient.html" target="_blank" aria-label="Open Bedside Camera Node" title="Open Bedside Camera Node" class="w-10 h-10 rounded-sm bg-transparent text-alabaster-cream border border-alabaster-cream/20 hover:bg-alabaster-cream/10 flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">videocam</span>
+          </a>
+
+          <a href="./privacy.html" aria-label="Privacy & Edge Processing" title="Privacy & Edge Processing" class="w-10 h-10 rounded-sm bg-transparent text-alabaster-cream border border-alabaster-cream/20 hover:bg-alabaster-cream/10 flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+          </a>
+
+          <a href="./terms.html" aria-label="Clinical Terms & Disclaimer" title="Clinical Terms & Disclaimer" class="w-10 h-10 rounded-sm bg-transparent text-alabaster-cream border border-alabaster-cream/20 hover:bg-alabaster-cream/10 flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col items-center gap-2">
+        <span class="font-mono text-mono-sm text-alabaster-cream/80 tabular-nums" title="Active ICU Bed">B04</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col justify-between p-gutter-xl gap-gutter-lg">
+
+      <!-- Top Header Bar -->
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <h1 class="font-headline text-headline-lg text-slate-petrol">Bed 04: Non-Verbal Patient</h1>
+
+          <span role="status" class="inline-flex items-center px-3 py-1 rounded-sm bg-warm-sand text-slate-petrol font-label text-label-md">
+            Post-Stroke ICU
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="./patient.html" target="_blank" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-md bg-pure-ivory text-slate-petrol border border-warm-sand font-label text-label-md transition-colors hover:bg-warm-sand">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">videocam</span>
+            <span>Source: Live Camera</span>
+          </a>
+
+          <button id="voice-alerts-btn" type="button" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-md bg-pure-ivory text-slate-petrol border border-warm-sand font-label text-label-md transition-colors hover:bg-warm-sand">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+            <span id="voice-alerts-label">Voice Alerts: Armed</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Bento Grid -->
+      <main class="flex-1 flex flex-col gap-gutter-lg">
+
+        <!-- Top Bento Row: 4 Equal-Sized Modular Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch" aria-label="Primary Telemetry Overview">
+
+          <!-- Card 1: PAINAD Composite Score -->
+          <article id="composite-score-card" class="bg-pure-ivory border-[1.5px] border-burnt-terracotta rounded-lg p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-slate-petrol">PAINAD Score</h2>
+              <span id="score-timestamp" class="font-mono text-mono-sm text-slate-petrol/75 tabular-nums">17:05:30 UTC</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-baseline">
+                <span id="composite-score-value" class="font-metric text-[38px] leading-[44px] tracking-tight font-bold text-slate-petrol tabular-nums">6 / 10</span>
+              </div>
+
+              <span id="composite-severity-badge" role="status" class="inline-flex items-center px-2.5 py-1.5 rounded-sm bg-burnt-terracotta text-pure-ivory font-label text-label-sm tracking-wide">
+                <span id="composite-severity-text">MODERATE</span>
+              </span>
+            </div>
+
+            <!-- 10-Segment Horizontal Block Meter -->
+            <div class="flex flex-col gap-2">
+              <div id="composite-meter" class="grid grid-cols-10 gap-1.5" role="meter" aria-valuenow="6" aria-valuemin="0" aria-valuemax="10" aria-label="PAINAD Composite Score">
+                <div class="h-4 rounded-block bg-ochre-amber"></div>
+                <div class="h-4 rounded-block bg-ochre-amber"></div>
+                <div class="h-4 rounded-block bg-ochre-amber"></div>
+                <div class="h-4 rounded-block bg-burnt-terracotta"></div>
+                <div class="h-4 rounded-block bg-burnt-terracotta"></div>
+                <div class="h-4 rounded-block bg-burnt-terracotta"></div>
+                <div class="h-4 rounded-block bg-warm-sand"></div>
+                <div class="h-4 rounded-block bg-warm-sand"></div>
+                <div class="h-4 rounded-block bg-warm-sand"></div>
+                <div class="h-4 rounded-block bg-warm-sand"></div>
+              </div>
+              <div class="flex items-center justify-between font-mono text-mono-sm text-slate-petrol/75 tabular-nums">
+                <span>0 Calm</span>
+                <span>4 Alert</span>
+                <span>10 Severe</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Live Video Feed -->
+          <article class="bg-pure-ivory border border-warm-sand rounded-lg p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-slate-petrol">Live Video Feed</h2>
+              <button id="landmarks-toggle-btn" type="button" aria-pressed="true" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-alabaster-cream border border-warm-sand text-slate-petrol font-label text-label-sm transition-colors hover:bg-warm-sand">
+                <span id="landmarks-toggle-label">Landmarks: ON</span>
+              </button>
+            </div>
+
+            <div class="relative bg-alabaster-cream border border-warm-sand rounded-md overflow-hidden h-44 w-full flex items-center justify-center">
+              <img id="live-stream-img" alt="Live bedside camera stream" class="hidden w-full h-full object-cover scale-x-[-1]" />
+
+              <div class="absolute top-2.5 left-2.5 z-10 flex items-center gap-1.5 px-2 py-0.5 rounded bg-pure-ivory/90 backdrop-blur-sm font-mono text-[11px] text-slate-petrol tabular-nums">
+                <span class="inline-block w-2 h-2 rounded-block bg-oxblood-crimson"></span>
+                <span id="stream-status-text">CAM-04 | LIVE</span>
+              </div>
+
+              <!-- Reticle Overlay (Toggled by Landmarks: ON/OFF) -->
+              <svg id="landmarks-overlay-svg" viewBox="0 0 240 176" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+                <path d="M 56 28 L 44 28 L 44 40" fill="none" stroke="#8B1E29" stroke-width="1.5"></path>
+                <path d="M 184 28 L 196 28 L 196 40" fill="none" stroke="#8B1E29" stroke-width="1.5"></path>
+                <path d="M 56 148 L 44 148 L 44 136" fill="none" stroke="#8B1E29" stroke-width="1.5"></path>
+                <path d="M 184 148 L 196 148 L 196 136" fill="none" stroke="#8B1E29" stroke-width="1.5"></path>
+                <line x1="120" y1="20" x2="120" y2="156" stroke="#2C4650" stroke-width="1" stroke-dasharray="3 3" opacity="0.4"></line>
+                <line x1="40" y1="88" x2="200" y2="88" stroke="#2C4650" stroke-width="1" stroke-dasharray="3 3" opacity="0.4"></line>
+              </svg>
+
+              <!-- Standby Wireframe -->
+              <svg id="live-fallback-svg" viewBox="0 0 240 176" class="w-full h-full" role="img" aria-label="Standby live stream">
+                <path d="M 88 58 C 88 32, 152 32, 152 58 L 154 94 C 154 126, 138 146, 120 148 C 102 146, 86 126, 86 94 Z" fill="#FAF7F2" stroke="#2C4650" stroke-width="1.25"></path>
+                <polyline points="96,70 108,68 117,72 123,72 132,68 144,70" fill="none" stroke="#8B1E29" stroke-width="1.2"></polyline>
+                <path d="M 104 124 Q 120 116 136 124 Q 120 130 104 124 Z" fill="none" stroke="#8B1E29" stroke-width="1.2"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Card 3: Event Snapshot -->
+          <article class="bg-pure-ivory border border-warm-sand rounded-lg p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-slate-petrol">Event Snapshot</h2>
+              <span id="snapshot-caption" class="font-mono text-mono-sm text-slate-petrol/75 tabular-nums">AU4 + AU20</span>
+            </div>
+
+            <div class="relative bg-alabaster-cream border border-warm-sand rounded-md overflow-hidden h-44 w-full flex items-center justify-center">
+              <img id="event-snapshot-img" alt="Captured pain event snapshot" class="hidden w-full h-full object-cover scale-x-[-1]" />
+
+              <div class="absolute top-2.5 left-2.5 z-10 flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-petrol/90 text-alabaster-cream font-mono text-[11px] tabular-nums">
+                <span>5S CAPTURE</span>
+              </div>
+
+              <div id="event-snapshot-fallback" class="px-4 text-center font-mono text-mono-sm text-slate-petrol/65">
+                Awaiting 5s assessment frame
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Active Caregiver Directive -->
+          <article class="bg-slate-petrol text-alabaster-cream rounded-lg p-5 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <h2 class="font-headline text-headline-md text-alabaster-cream">Active Caregiver Directive</h2>
+              <p id="caregiver-directive-text" class="font-body text-body-sm text-alabaster-cream/95 text-pretty line-clamp-4">
+                Repeated brow furrowing, mouth grimace, and 3 moan bursts detected. Check for physical tension by loosening tight clothing or adjusting patient position.
+              </p>
+            </div>
+
+            <footer class="flex items-center gap-2">
+              <button id="replay-alert-btn" type="button" class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-md bg-oxblood-crimson text-pure-ivory font-label text-label-sm transition-colors hover:bg-burnt-terracotta">
+                <span id="replay-alert-label">Replay Voice</span>
+              </button>
+
+              <button id="acknowledge-alert-btn" type="button" class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-md bg-alabaster-cream text-slate-petrol font-label text-label-sm transition-colors hover:bg-warm-sand">
+                <span id="acknowledge-alert-label">Acknowledge</span>
+              </button>
+            </footer>
+          </article>
+
+        </section>
+
+        <!-- Bottom Bento Row: 2 Modular Cards -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch" aria-label="Behavioral Domain Breakdown and Discomfort Timeline">
+
+          <!-- Left Card (5 cols): PAINAD Domain Breakdown -->
+          <article class="lg:col-span-5 bg-pure-ivory border border-warm-sand rounded-lg p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-slate-petrol">PAINAD Domain Breakdown</h2>
+              <span class="font-mono text-mono-sm text-slate-petrol/75 tabular-nums">5 DOMAINS</span>
+            </div>
+
+            <div class="flex flex-col gap-3.5">
+              <!-- Row 1: Breathing -->
+              <div class="grid grid-cols-12 items-center gap-3">
+                <span class="col-span-6 font-body text-body-md text-slate-petrol">Breathing</span>
+                <div id="domain-breathing-blocks" class="col-span-4 grid grid-cols-2 gap-1.5">
+                  <div class="h-3.5 rounded-block bg-ochre-amber"></div>
+                  <div class="h-3.5 rounded-block bg-warm-sand"></div>
+                </div>
+                <span id="domain-breathing-score" class="col-span-2 text-right font-mono text-mono-md text-slate-petrol tabular-nums">1/2</span>
+              </div>
+
+              <!-- Row 2: Negative Vocalization -->
+              <div class="grid grid-cols-12 items-center gap-3">
+                <span class="col-span-6 font-body text-body-md text-slate-petrol">Negative Vocalization</span>
+                <div id="domain-vocalization-blocks" class="col-span-4 grid grid-cols-2 gap-1.5">
+                  <div class="h-3.5 rounded-block bg-oxblood-crimson"></div>
+                  <div class="h-3.5 rounded-block bg-oxblood-crimson"></div>
+                </div>
+                <span id="domain-vocalization-score" class="col-span-2 text-right font-mono text-mono-md text-slate-petrol tabular-nums">2/2</span>
+              </div>
+
+              <!-- Row 3: Facial Expression -->
+              <div class="grid grid-cols-12 items-center gap-3">
+                <span class="col-span-6 font-body text-body-md text-slate-petrol">Facial Expression</span>
+                <div id="domain-facial-blocks" class="col-span-4 grid grid-cols-2 gap-1.5">
+                  <div class="h-3.5 rounded-block bg-oxblood-crimson"></div>
+                  <div class="h-3.5 rounded-block bg-oxblood-crimson"></div>
+                </div>
+                <span id="domain-facial-score" class="col-span-2 text-right font-mono text-mono-md text-slate-petrol tabular-nums">2/2</span>
+              </div>
+
+              <!-- Row 4: Body Language -->
+              <div class="grid grid-cols-12 items-center gap-3">
+                <span class="col-span-6 font-body text-body-md text-slate-petrol">Body Language</span>
+                <div id="domain-body-blocks" class="col-span-4 grid grid-cols-2 gap-1.5">
+                  <div class="h-3.5 rounded-block bg-ochre-amber"></div>
+                  <div class="h-3.5 rounded-block bg-warm-sand"></div>
+                </div>
+                <span id="domain-body-score" class="col-span-2 text-right font-mono text-mono-md text-slate-petrol tabular-nums">1/2</span>
+              </div>
+
+              <!-- Row 5: Consolability -->
+              <div class="grid grid-cols-12 items-center gap-3">
+                <span class="col-span-6 font-body text-body-md text-slate-petrol">Consolability</span>
+                <div id="domain-consolability-blocks" class="col-span-4 grid grid-cols-2 gap-1.5">
+                  <div class="h-3.5 rounded-block bg-warm-sand"></div>
+                  <div class="h-3.5 rounded-block bg-warm-sand"></div>
+                </div>
+                <span id="domain-consolability-score" class="col-span-2 text-right font-mono text-mono-md text-slate-petrol tabular-nums">0/2</span>
+              </div>
+            </div>
+
+            <!-- Interactive Consolability Controls -->
+            <footer class="pt-3 border-t border-warm-sand flex flex-wrap items-center gap-3">
+              <button id="btn-reassured" type="button" class="flex-1 inline-flex items-center justify-center px-3.5 py-2.5 rounded-sm bg-pure-ivory border border-ochre-amber text-slate-petrol font-label text-label-md transition-colors hover:bg-alabaster-cream">
+                <span>Mark Reassured +1</span>
+              </button>
+
+              <button id="btn-unconsolable" type="button" class="flex-1 inline-flex items-center justify-center px-3.5 py-2.5 rounded-sm bg-oxblood-crimson text-pure-ivory font-label text-label-md transition-colors hover:bg-burnt-terracotta">
+                <span>Unconsolable +2</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Right Card (7 cols): 60-Second Discomfort Timeline & Shift Log -->
+          <article class="lg:col-span-7 bg-pure-ivory border border-warm-sand rounded-lg p-5 flex flex-col justify-between gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-slate-petrol">60-Second Discomfort Timeline &amp; Shift Log</h2>
+              <div class="flex items-center gap-4 font-label text-label-sm text-slate-petrol">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-block bg-ochre-amber inline-block"></span>
+                  <span>Mild (1 to 3)</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-block bg-oxblood-crimson inline-block"></span>
+                  <span>Threshold (4)</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Bar + Line Chart (0 to 10) with Dashed Threshold at 4 -->
+            <div class="bg-alabaster-cream border border-warm-sand rounded-md p-3">
+              <svg id="timeline-chart-svg" viewBox="0 0 640 164" class="w-full h-40" role="img" aria-label="60-second PAINAD trend chart from 0 to 10 with threshold line at 4">
+                <!-- Horizontal Grid Lines -->
+                <line x1="36" y1="138" x2="624" y2="138" stroke="#E2DBD0" stroke-width="1"></line>
+                <line x1="36" y1="113" x2="624" y2="113" stroke="#E2DBD0" stroke-width="1"></line>
+                <line x1="36" y1="63" x2="624" y2="63" stroke="#E2DBD0" stroke-width="1"></line>
+                <line x1="36" y1="38" x2="624" y2="38" stroke="#E2DBD0" stroke-width="1"></line>
+                <line x1="36" y1="13" x2="624" y2="13" stroke="#E2DBD0" stroke-width="1"></line>
+
+                <!-- Y-Axis Labels -->
+                <text x="26" y="142" text-anchor="end" fill="#2C4650" font-family="JetBrains Mono, monospace" font-size="10">0</text>
+                <text x="26" y="117" text-anchor="end" fill="#2C4650" font-family="JetBrains Mono, monospace" font-size="10">2</text>
+                <text x="26" y="92" text-anchor="end" fill="#8B1E29" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">4</text>
+                <text x="26" y="67" text-anchor="end" fill="#2C4650" font-family="JetBrains Mono, monospace" font-size="10">6</text>
+                <text x="26" y="42" text-anchor="end" fill="#2C4650" font-family="JetBrains Mono, monospace" font-size="10">8</text>
+                <text x="26" y="17" text-anchor="end" fill="#2C4650" font-family="JetBrains Mono, monospace" font-size="10">10</text>
+
+                <!-- Dynamic Bars & Trend Line Layer -->
+                <g id="timeline-dynamic-layer">
+                  <rect x="52" y="113" width="24" height="25" rx="4" fill="#C88A3B"></rect>
+                  <rect x="100" y="113" width="24" height="25" rx="4" fill="#C88A3B"></rect>
+                  <rect x="148" y="100.5" width="24" height="37.5" rx="4" fill="#C88A3B"></rect>
+                  <rect x="196" y="100.5" width="24" height="37.5" rx="4" fill="#C88A3B"></rect>
+                  <rect x="244" y="88" width="24" height="50" rx="4" fill="#2C4650"></rect>
+                  <rect x="292" y="75.5" width="24" height="62.5" rx="4" fill="#2C4650"></rect>
+                  <rect x="340" y="88" width="24" height="50" rx="4" fill="#2C4650"></rect>
+                  <rect x="388" y="75.5" width="24" height="62.5" rx="4" fill="#2C4650"></rect>
+                  <rect x="436" y="63" width="24" height="75" rx="4" fill="#2C4650"></rect>
+                  <rect x="484" y="50.5" width="24" height="87.5" rx="4" fill="#8B1E29"></rect>
+                  <rect x="532" y="63" width="24" height="75" rx="4" fill="#2C4650"></rect>
+                  <rect x="580" y="63" width="24" height="75" rx="4" fill="#2C4650"></rect>
+                  <line x1="36" y1="88" x2="624" y2="88" stroke="#8B1E29" stroke-width="1.5" stroke-dasharray="5 4"></line>
+                  <polyline points="64,113 112,113 160,100.5 208,100.5 256,88 304,75.5 352,88 400,75.5 448,63 496,50.5 544,63 592,63" fill="none" stroke="#2C4650" stroke-width="2"></polyline>
+                </g>
+
+                <!-- X-Axis Time Markers -->
+                <text x="64" y="156" text-anchor="middle" fill="#2C4650" font-family="JetBrains Mono, monospace" font-size="10">-60s</text>
+                <text x="208" y="156" text-anchor="middle" fill="#2C4650" font-family="JetBrains Mono, monospace" font-size="10">-45s</text>
+                <text x="352" y="156" text-anchor="middle" fill="#2C4650" font-family="JetBrains Mono, monospace" font-size="10">-30s</text>
+                <text x="496" y="156" text-anchor="middle" fill="#2C4650" font-family="JetBrains Mono, monospace" font-size="10">-15s</text>
+                <text x="592" y="156" text-anchor="middle" fill="#2C4650" font-family="JetBrains Mono, monospace" font-size="10">Now</text>
+              </svg>
+            </div>
+
+            <!-- Timestamped Incident Log Table -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-warm-sand text-slate-petrol/75 font-label text-label-sm">
+                    <th class="py-2 pr-4 font-semibold">TIMESTAMP</th>
+                    <th class="py-2 pr-4 font-semibold">SCORE</th>
+                    <th class="py-2 font-semibold">OBSERVED TRIGGERS</th>
+                  </tr>
+                </thead>
+                <tbody id="incident-log-body" class="divide-y divide-warm-sand font-body text-body-sm text-slate-petrol">
+                  <tr>
+                    <td class="py-2.5 pr-4 font-mono text-mono-sm tabular-nums whitespace-nowrap">17:05:30 UTC</td>
+                    <td class="py-2.5 pr-4 font-mono text-mono-sm text-slate-petrol tabular-nums whitespace-nowrap">Score 6/10</td>
+                    <td class="py-2.5">Brow furrow + 3 moan bursts</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-mono text-mono-sm tabular-nums whitespace-nowrap">17:05:15 UTC</td>
+                    <td class="py-2.5 pr-4 font-mono text-mono-sm text-slate-petrol tabular-nums whitespace-nowrap">Score 7/10</td>
+                    <td class="py-2.5">Mouth grimace + rigid upper limb guarding</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-4 font-mono text-mono-sm tabular-nums whitespace-nowrap">17:04:50 UTC</td>
+                    <td class="py-2.5 pr-4 font-mono text-mono-sm text-slate-petrol tabular-nums whitespace-nowrap">Score 3/10</td>
+                    <td class="py-2.5">Labored inspiration baseline shift</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+        </section>
+
+      </main>
+
+      <!-- Minimalist Footer Bar -->
+      <footer class="pt-2 border-t border-warm-sand flex flex-wrap items-center justify-between gap-4 text-slate-petrol">
+        <p class="font-body text-body-sm text-slate-petrol">
+          Clinical Decision Support Prototype. Not a standalone medical device.
+        </p>
+        <div class="flex items-center gap-4 font-mono text-mono-sm text-slate-petrol/75 tabular-nums">
+          <a href="./privacy.html" class="hover:text-slate-petrol underline underline-offset-4">Privacy</a>
+          <a href="./terms.html" class="hover:text-slate-petrol underline underline-offset-4">Terms</a>
+          <span>PAINAD Protocol v2.4 | Bed 04</span>
+        </div>
+      </footer>
+
+    </div>
   </div>
 
-  <div class="grid">
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <strong>Live Patient Feed (Remote Snapshots)</strong>
-        <span id="snapTime" style="font-size:0.8rem;color:#94a3b8;">Waiting for camera...</span>
-      </div>
-      <img id="liveFeed" class="feed" alt="Patient live snapshot will appear here" />
-
-      <div class="score-box">
-        <div class="score" id="totalScore">--</div>
-        <span class="badge" id="severity">waiting</span>
-      </div>
-      <div id="domains">
-        <div class="domain"><span>Breathing</span><strong id="d_breathing">-</strong></div>
-        <div class="domain"><span>Negative Vocalization</span><strong id="d_vocal">-</strong></div>
-        <div class="domain"><span>Facial Expression</span><strong id="d_facial">-</strong></div>
-        <div class="domain"><span>Body Language</span><strong id="d_body">-</strong></div>
-        <div class="domain"><span>Consolability</span><strong id="d_consol">-</strong></div>
-      </div>
-      <div class="alert" id="summaryBox">No discomfort alert yet.</div>
-      <audio id="audioPlayer" controls style="width:100%;margin-top:10px;display:none;"></audio>
-    </div>
-
-    <div class="card">
-      <strong>Caregiver Controls &amp; Shift Log</strong>
-      <p style="font-size:0.85rem;color:#94a3b8;">Simulate a PAINAD event (triggers Gemini when score &ge; 4):</p>
-      <div>
-        <button class="sec" onclick="sendPreset(0,'none','Calm resting baseline.',[0,0,0,0,0])">Calm (0)</button>
-        <button class="warn" onclick="sendPreset(6,'moderate','Brow furrowing, mouth grimace, and 2 moan bursts.',[1,2,2,1,0])">Moderate (6)</button>
-        <button class="danger" onclick="sendPreset(9,'severe','Sustained grimace, labored breathing, and crying.',[2,2,2,2,1])">Severe (9)</button>
-      </div>
-      <hr style="border-color:#334155;margin:14px 0;" />
-      <button onclick="loadShiftLog()">Fetch Gemini Shift Log</button>
-      <pre id="shiftLog">Click "Fetch Gemini Shift Log" to generate handoff summary.</pre>
-    </div>
-  </div>
-
-  <script>
-    const API = "http://127.0.0.1:8000";
-    let lastSpokenTs = null;
-
-    async function checkHealth() {
-      try {
-        const res = await fetch(`${API}/health`);
-        document.getElementById("status").textContent = res.ok ? "Connected" : "Error";
-      } catch {
-        document.getElementById("status").textContent = "Offline (start uvicorn on :8000)";
-      }
-    }
-
-    function renderEvent(ev) {
-      if (!ev) return;
-      document.getElementById("totalScore").textContent = `${ev.total_score}/10`;
-      const sev = document.getElementById("severity");
-      sev.textContent = ev.severity;
-      sev.className = `badge sev-${ev.severity}`;
-
-      document.getElementById("d_breathing").textContent = `${ev.breathing}/2`;
-      document.getElementById("d_vocal").textContent = `${ev.negative_vocalization}/2`;
-      document.getElementById("d_facial").textContent = `${ev.facial_expression}/2`;
-      document.getElementById("d_body").textContent = `${ev.body_language}/2`;
-      document.getElementById("d_consol").textContent = `${ev.consolability}/2`;
-
-      document.getElementById("summaryBox").textContent = ev.caregiver_summary || `Evidence: ${ev.evidence}`;
-
-      if (ev.caregiver_summary && ev.timestamp !== lastSpokenTs) {
-        lastSpokenTs = ev.timestamp;
-        const player = document.getElementById("audioPlayer");
-        if (ev.alert_audio_url) {
-          player.src = `${API}${ev.alert_audio_url}`;
-          player.style.display = "block";
-          player.play().catch(() => {});
-        } else if ("speechSynthesis" in window) {
-          player.style.display = "none";
-          window.speechSynthesis.cancel();
-          window.speechSynthesis.speak(new SpeechSynthesisUtterance(ev.caregiver_summary));
-        }
-      }
-    }
-
-    async function pollLatest() {
-      try {
-        const res = await fetch(`${API}/api/latest`);
-        const data = await res.json();
-        if (data.snapshot?.snapshot_b64) {
-          document.getElementById("liveFeed").src = data.snapshot.snapshot_b64;
-          document.getElementById("snapTime").textContent = `Live · ${new Date(data.snapshot.timestamp).toLocaleTimeString()}`;
-        }
-        if (data.event) renderEvent(data.event);
-      } catch {}
-    }
-
-    async function sendPreset(total, severity, evidence, d) {
-      const res = await fetch(`${API}/api/pain-event`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          breathing: d[0], negative_vocalization: d[1], facial_expression: d[2],
-          body_language: d[3], consolability: d[4], total_score: total, severity, evidence
-        })
-      });
-      renderEvent(await res.json());
-    }
-
-    async function loadShiftLog() {
-      const el = document.getElementById("shiftLog");
-      el.textContent = "Generating Gemini shift handoff...";
-      const res = await fetch(`${API}/api/shift-log`);
-      const data = await res.json();
-      el.textContent = `Events: ${data.event_count}\n\n${data.handoff_summary}`;
-    }
-
-    checkHealth();
-    setInterval(pollLatest, 1500);
-  </script>
+  <script type="module" src="./js/monitor.js"></script>
 </body>
 </html>

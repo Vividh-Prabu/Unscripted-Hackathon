@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy & Edge Processing | Bed 04 PAINAD Monitor</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+</head>
+<body style="background-color:#F4EFE6;color:#2C4650;" class="min-h-screen antialiased">
+  <main class="max-w-3xl mx-auto px-6 py-12 flex flex-col gap-8">
+    <div class="flex items-center justify-between border-b border-[#E2DBD0] pb-4">
+      <span class="font-['JetBrains_Mono'] text-xs uppercase tracking-wider text-[#2C4650]/75">PAINAD Protocol v2.4 · Privacy Architecture</span>
+      <a href="./index.html" class="px-3.5 py-1.5 rounded-md bg-[#2C4650] text-[#F4EFE6] text-xs font-semibold hover:bg-[#8B1E29] transition-colors">Back to Dashboard</a>
+    </div>
+
+    <header class="flex flex-col gap-2">
+      <h1 class="font-['Newsreader'] text-3xl font-semibold text-[#2C4650]">Edge Processing &amp; Patient Privacy Policy</h1>
+      <p class="font-['Inter'] text-sm text-[#2C4650]/80">Designed for non-verbal ICU and post-stroke telemetry environments.</p>
+    </header>
+
+    <section class="bg-[#FAF7F2] border border-[#E2DBD0] rounded-xl p-6 flex flex-col gap-4 font-['Inter'] text-sm leading-relaxed">
+      <h2 class="font-semibold text-base text-[#2C4650]">1. Local Client-Side Feature Extraction</h2>
+      <p>Facial landmarks, Action Unit intensities (AU4 brow furrow, AU20 mouth stretch), and audio RMS energy bursts are computed directly on the bedside browser node using WebAssembly and Web Audio APIs. Raw continuous video and microphone streams are never recorded to disk or transmitted to third-party cloud storage.</p>
+
+      <h2 class="font-semibold text-base text-[#2C4650]">2. Ephemeral Shift Telemetry</h2>
+      <p>Only structured 5-second PAINAD behavioral scores (0–10) and transient low-resolution verification frames are held in volatile ward memory for active nurse handoff review. Clearing or restarting the ward server purges all session telemetry.</p>
+
+      <h2 class="font-semibold text-base text-[#2C4650]">3. De-Identified Clinical Directives</h2>
+      <p>When generating caregiver guidance summaries or voice alerts, only anonymized behavioral observations (e.g., facial tension level and vocalization count) are processed—no patient names, medical record numbers, or biometric templates leave the local network.</p>
+    </section>
+  </main>
+</body>
+</html>
