@@ -14,7 +14,7 @@ def main() -> None:
     run_file = Path(__file__).parent / "run_id.txt"
     run_id = run_file.read_text(encoding="utf-8").strip()
 
-    client = Adaption()
+    client = Adaption(timeout=600.0)
     run = client.autoscientist.get(run_id)
     if run.status != "succeeded":
         raise RuntimeError(f"Run {run_id} is not complete (status={run.status})")

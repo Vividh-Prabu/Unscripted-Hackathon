@@ -1,0 +1,120 @@
+{
+  "events": [
+    {
+      "breathing": 1,
+      "negative_vocalization": 1,
+      "facial_expression": 2,
+      "body_language": 1,
+      "consolability": 2,
+      "total_score": 7,
+      "severity": "severe",
+      "evidence": "Continued grimacing after repositioning.",
+      "timestamp": "2026-12-08T07:05:37.980677+00:00",
+      "caregiver_summary": "The discomfort score is high (7 out of 10) due to ongoing grimacing and sighs despite being repositioned. Please try gently checking their hands and feet to see if clothing, blankets, or bedding are twisted or pressing uncomfortably against their skin.",
+      "alert_audio_url": null,
+      "alert_audio_error": "headers: {'date': 'Tue, 08 Dec 2026 07:05:42 GMT', 'server': 'uvicorn', 'content-length': '289', 'content-type': 'application/json', 'vary': 'Accept-Language', 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST, PATCH, OPTIONS, DELETE, GET, PUT', 'access-control-max-age': '600', 'strict-transport-security': 'max-age=1800;', 'x-trace-id': '29cb7b27105e4efdd9d1b1c5dcfd5123', 'x-region': 'asia-southeast1', 'via': '1.1 google', 'alt-svc': 'h3=\":443\"; ma=2592000'}, status_code: 401, body: {'detail': {'status': 'detected_unusual_activity', 'message': 'Unusual activity has been detected on your account, so Free Tier access has been disabled. This can be triggered by using a proxy or VPN, or by creating multiple free accounts. Please upgrade to a paid subscription to continue.'}}",
+      "alert_suppressed_reason": null
+    },
+    {
+      "breathing": 0,
+      "negative_vocalization": 2,
+      "facial_expression": 0,
+      "body_language": 0,
+      "consolability": 0,
+      "total_score": 2,
+      "severity": "mild",
+      "evidence": "Detected brow=0.06, grimace=0.06, 5 vocal burst(s), restlessness=0.01.",
+      "timestamp": "2026-12-08T07:06:27.187106+00:00",
+      "caregiver_summary": null,
+      "alert_audio_url": null,
+      "alert_audio_error": null,
+      "alert_suppressed_reason": null
+    },
+    {
+      "breathing": 0,
+      "negative_vocalization": 2,
+      "facial_expression": 2,
+      "body_language": 0,
+      "consolability": 0,
+      "total_score": 4,
+      "severity": "moderate",
+      "evidence": "Detected brow=0.10, grimace=0.14, 9 vocal burst(s), restlessness=0.11.",
+      "timestamp": "2026-12-08T07:06:22.219992+00:00",
+      "caregiver_summary": "There is a moderate discomfort alert triggered by repeated vocal sounds and subtle facial tensing like grimacing. Please check if they are trying to communicate an immediate need or adjust their physical position for better comfort.",
+      "alert_audio_url": null,
+      "alert_audio_error": "headers: {'date': 'Tue, 08 Dec 2026 07:06:31 GMT', 'server': 'uvicorn', 'content-length': '289', 'content-type': 'application/json', 'vary': 'Accept-Language', 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST, PATCH, OPTIONS, DELETE, GET, PUT', 'access-control-max-age': '600', 'strict-transport-security': 'max-age=1800;', 'x-trace-id': 'f1808891591ef540d05869e6567cd7de', 'x-region': 'asia-southeast1', 'via': '1.1 google', 'alt-svc': 'h3=\":443\"; ma=2592000'}, status_code: 401, body: {'detail': {'status': 'detected_unusual_activity', 'message': 'Unusual activity has been detected on your account, so Free Tier access has been disabled. This can be triggered by using a proxy or VPN, or by creating multiple free accounts. Please upgrade to a paid subscription to continue.'}}",
+      "alert_suppressed_reason": null
+    },
+    {
+      "breathing": 0,
+      "negative_vocalization": 0,
+      "facial_expression": 0,
+      "body_language": 0,
+      "consolability": 0,
+      "total_score": 0,
+      "severity": "none",
+      "evidence": "Calm resting baseline.",
+      "timestamp": "2026-12-08T09:54:13.681815+00:00",
+      "caregiver_summary": null,
+      "alert_audio_url": null,
+      "alert_audio_error": null,
+      "alert_suppressed_reason": null,
+      "scorer_source": "calm_idle_gate"
+    },
+    {
+      "breathing": 0,
+      "negative_vocalization": 2,
+      "facial_expression": 2,
+      "body_language": 1,
+      "consolability": 0,
+      "total_score": 5,
+      "severity": "moderate",
+      "evidence": "Detected facial cues (brow=0.78, grimace=0.72), 2 vocalization burst(s), restlessness (0.45).",
+      "timestamp": "2026-12-08T09:54:22.489417+00:00",
+      "caregiver_summary": "The patient is showing signs of moderate discomfort, triggered by sudden crying out, facial grimacing, and restlessness. Please gently check in with them and offer a comforting touch or repositioning to help them settle.",
+      "alert_audio_url": null,
+      "alert_audio_error": "headers: {'date': 'Tue, 08 Dec 2026 09:54:27 GMT', 'server': 'uvicorn', 'content-length': '289', 'content-type': 'application/json', 'vary': 'Accept-Language', 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST, PATCH, OPTIONS, DELETE, GET, PUT', 'access-control-max-age': '600', 'strict-transport-security': 'max-age=1800;', 'x-trace-id': 'e5dc759d0801a8c810eae44521dd5482', 'x-region': 'asia-southeast1', 'via': '1.1 google', 'alt-svc': 'h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000'}, status_code: 401, body: {'detail': {'status': 'detected_unusual_activity', 'message': 'Unusual activity has been detected on your account, so Free Tier access has been disabled. This can be triggered by using a proxy or VPN, or by creating multiple free accounts. Please upgrade to a paid subscription to continue.'}}",
+      "alert_suppressed_reason": null
+    },
+    {
+      "breathing": 0,
+      "negative_vocalization": 0,
+      "facial_expression": 2,
+      "body_language": 0,
+      "consolability": 0,
+      "total_score": 2,
+      "severity": "mild",
+      "evidence": "Detected facial cues (brow=0.06, grimace=0.22).",
+      "timestamp": "2026-12-08T10:16:25.774320+00:00",
+      "caregiver_summary": null,
+      "alert_audio_url": null,
+      "alert_audio_error": null,
+      "alert_suppressed_reason": null,
+      "scorer_source": "heuristic_fallback"
+    },
+    {
+      "breathing": 1,
+      "negative_vocalization": 2,
+      "facial_expression": 2,
+      "body_language": 1,
+      "consolability": 0,
+      "total_score": 6,
+      "severity": "moderate",
+      "evidence": "Brow furrowing, mouth grimace, and 2 moan bursts.",
+      "timestamp": "2026-12-08T10:16:35.506225+00:00",
+      "caregiver_summary": "A PAINAD score of 6 indicates moderate discomfort, triggered by brow furrowing, a mouth grimace, and occasional moaning. Try gently adjusting their position and speaking in a calm, reassuring tone to see if they settle.",
+      "alert_audio_url": null,
+      "alert_audio_error": "headers: {'date': 'Tue, 08 Dec 2026 10:16:35 GMT', 'server': 'uvicorn', 'content-length': '289', 'content-type': 'application/json', 'vary': 'Accept-Language', 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST, PATCH, OPTIONS, DELETE, GET, PUT', 'access-control-max-age': '600', 'strict-transport-security': 'max-age=1800;', 'x-trace-id': '2275ceb61072923381451982453bf5b1', 'x-region': 'asia-southeast1', 'via': '1.1 google', 'alt-svc': 'h3=\":443\"; ma=2592000'}, status_code: 401, body: {'detail': {'status': 'detected_unusual_activity', 'message': 'Unusual activity has been detected on your account, so Free Tier access has been disabled. This can be triggered by using a proxy or VPN, or by creating multiple free accounts. Please upgrade to a paid subscription to continue.'}}",
+      "alert_suppressed_reason": null
+    }
+  ],
+  "interventions": [
+    {
+      "action": "repositioned",
+      "notes": null,
+      "timestamp": "2026-12-08T07:05:37.966992+00:00",
+      "score_before": 0,
+      "outcome": "ineffective"
+    }
+  ]
+}

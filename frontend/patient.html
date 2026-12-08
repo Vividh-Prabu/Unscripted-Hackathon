@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Camera Node — Unscripted '26</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, sans-serif; color-scheme: dark; }
+    body { margin: 0; padding: 20px; background: #020617; color: #e2e8f0; max-width: 520px; margin-inline: auto; text-align: center; }
+    video { width: 100%; border-radius: 12px; background: #0f172a; aspect-ratio: 4/3; object-fit: cover; margin: 12px 0; }
+    input { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; margin-bottom: 10px; box-sizing: border-box; }
+    button { width: 100%; padding: 12px; border-radius: 10px; border: none; background: #3b82f6; color: white; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    .status { font-size: 0.9rem; color: #94a3b8; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h2>Patient Bedside Camera</h2>
+  <p style="font-size:0.85rem;color:#94a3b8;">Place this device near the patient. Live snapshots and 5s sensor windows stream to the backend.</p>
+  <input id="apiUrl" value="http://127.0.0.1:8000" placeholder="Backend URL (e.g. https://your-tunnel.trycloudflare.com)" />
+  <button id="startBtn" onclick="toggleNode()">Start Bedside Monitoring</button>
+  <video id="webcam" autoplay playsinline muted></video>
+  <div class="status" id="status">Idle</div>
+
+  <script type="module">
+    import { FaceLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+
+    let faceLandmarker = null, stream = null, audioCtx = null, analyser = null, running = false;
+    let browHist = [], eyeHist = [], mouthHist = [], noseHist = [], rmsHist = [], bursts = 0;
+    let windowStart = performance.now(), lastSnapAt = 0, lastBurstAt = 0;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = 480;
+    canvas.height = 360;
+    const ctx = canvas.getContext("2d");
+
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const avg = (arr) => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+
+    function captureSnapshot(video) {
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL("image/jpeg", 0.6);
+    }
+
+    window.toggleNode = async function () {
+      const btn = document.getElementById("startBtn");
+      const status = document.getElementById("status");
+      if (running) {
+        running = false;
+        stream?.getTracks().forEach((t) => t.stop());
+        audioCtx?.close();
+        btn.textContent = "Start Bedside Monitoring";
+        status.textContent = "Stopped";
+        return;
+      }
+
+      status.textContent = "Loading MediaPipe...";
+      if (!faceLandmarker) {
+        const vision = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+        faceLandmarker = await FaceLandmarker.createFromOptions(vision, {
+          baseOptions: {
+            modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
+          },
+          runningMode: "VIDEO",
+          numFaces: 1,
+          outputFaceBlendshapes: true
+        });
+      }
+
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: true });
+      const video = document.getElementById("webcam");
+      video.srcObject = stream;
+      await video.play();
+
+      audioCtx = new AudioContext();
+      const src = audioCtx.createMediaStreamSource(stream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 1024;
+      src.connect(analyser);
+
+      running = true;
+      btn.textContent = "Stop Monitoring";
+      status.textContent = "Streaming live snapshots & 5s sensor windows...";
+      windowStart = performance.now();
+      loop();
+    };
+
+    async function loop() {
+      if (!running) return;
+      const api = document.getElementById("apiUrl").value.replace(/\/$/, "");
+      const video = document.getElementById("webcam");
+      const now = performance.now();
+
+      if (video.readyState >= 2) {
+        const res = faceLandmarker.detectForVideo(video, now);
+        if (res.faceBlendshapes?.length && res.faceLandmarks?.length) {
+          const bs = Object.fromEntries(res.faceBlendshapes[0].categories.map((c) => [c.categoryName, c.score]));
+          browHist.push(clamp01(((bs.browDownLeft || 0) + (bs.browDownRight || 0)) / 2 * 1.8));
+          eyeHist.push(clamp01(((bs.eyeSquintLeft || 0) + (bs.eyeSquintRight || 0)) / 2 * 1.8));
+          mouthHist.push(clamp01(Math.max(
+            ((bs.mouthStretchLeft || 0) + (bs.mouthStretchRight || 0)) / 2,
+            ((bs.mouthUpperUpLeft || 0) + (bs.mouthUpperUpRight || 0)) / 2
+          ) * 1.8));
+          const nose = res.faceLandmarks[0][1];
+          noseHist.push([nose.x, nose.y]);
+        }
+
+        if (now - lastSnapAt >= 1500) {
+          lastSnapAt = now;
+          fetch(`${api}/api/snapshot`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ snapshot_b64: captureSnapshot(video) })
+          }).catch(() => {});
+        }
+      }
+
+      if (analyser) {
+        const buf = new Float32Array(analyser.fftSize);
+        analyser.getFloatTimeDomainData(buf);
+        const rms = Math.sqrt(buf.reduce((s, v) => s + v * v, 0) / buf.length);
+        rmsHist.push(rms);
+        if (rms > 0.04 && now - lastBurstAt > 350) {
+          bursts += 1;
+          lastBurstAt = now;
+        }
+      }
+
+      if (now - windowStart >= 5000) {
+        const brow = avg(browHist), eye = avg(eyeHist), mouth = avg(mouthHist);
+        const rmsDb = Math.round(20 * Math.log10(Math.max(avg(rmsHist), 1e-6)) * 100) / 100;
+        let rest = 0;
+        if (noseHist.length >= 2) {
+          let diffs = 0;
+          for (let i = 1; i < noseHist.length; i++) {
+            diffs += Math.hypot(noseHist[i][0] - noseHist[i - 1][0], noseHist[i][1] - noseHist[i - 1][1]);
+          }
+          rest = clamp01((diffs / (noseHist.length - 1)) * 40);
+        }
+
+        const snap = video.readyState >= 2 ? captureSnapshot(video) : null;
+        const payload = {
+          breathing_rate_bpm: 18.0,
+          labored_breathing_score: bursts === 0 ? clamp01((rmsDb + 45) / 25) : 0.3,
+          vocal_rms_db: rmsDb,
+          moan_cry_bursts: bursts,
+          brow_furrow: Number(brow.toFixed(3)),
+          eye_squeeze: Number(eye.toFixed(3)),
+          mouth_grimace: Number(mouth.toFixed(3)),
+          head_restlessness: Number(rest.toFixed(3)),
+          body_tension: Number(clamp01(brow * 0.5 + rest * 0.5).toFixed(3)),
+          soothing_response: "none",
+          snapshot_b64: snap
+        };
+
+        browHist = []; eyeHist = []; mouthHist = []; noseHist = []; rmsHist = []; bursts = 0;
+        windowStart = now;
+
+        fetch(`${api}/api/score-features`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        })
+          .then((r) => r.json())
+          .then((data) => {
+            document.getElementById("status").textContent =
+              `Score: ${data.total_score}/10 (${data.severity}) · ${data.scorer_source}`;
+          })
+          .catch(() => {});
+      }
+
+      requestAnimationFrame(loop);
+    }
+  </script>
+</body>
+</html>
