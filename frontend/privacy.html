@@ -3,33 +3,160 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy & Edge Processing | Bed 04 PAINAD Monitor</title>
+  <title>Privacy &amp; Edge Processing | Bed 04 PAINAD Monitor</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
-<body style="background-color:#F4EFE6;color:#2C4650;" class="min-h-screen antialiased">
-  <main class="max-w-3xl mx-auto px-6 py-12 flex flex-col gap-8">
-    <div class="flex items-center justify-between border-b border-[#E2DBD0] pb-4">
-      <span class="font-['JetBrains_Mono'] text-xs uppercase tracking-wider text-[#2C4650]/75">PAINAD Protocol v2.4 · Privacy Architecture</span>
-      <a href="./index.html" class="px-3.5 py-1.5 rounded-md bg-[#2C4650] text-[#F4EFE6] text-xs font-semibold hover:bg-[#8B1E29] transition-colors">Back to Dashboard</a>
+<body class="bg-[#F4EFE6] text-[#2C4650] font-['Inter'] min-h-screen antialiased flex">
+
+  <!-- Left Navigation Rail -->
+  <aside class="hidden sm:flex w-14 shrink-0 bg-[#2C4650] text-[#F4EFE6] flex-col items-center py-5 justify-between border-r border-[#1F333B]">
+    <div class="flex flex-col items-center gap-4">
+      <a href="./index.html" title="Caregiver Dashboard" class="w-9 h-9 rounded-lg bg-[#FAF7F2]/10 flex items-center justify-center font-['JetBrains_Mono'] text-xs font-bold tracking-tight hover:bg-[#FAF7F2]/20 transition-colors">
+        P4
+      </a>
+      <nav class="flex flex-col gap-2.5 mt-2" aria-label="Primary">
+        <a href="./index.html" title="Dashboard" class="w-9 h-9 rounded-lg flex items-center justify-center text-[#F4EFE6]/70 hover:text-[#F4EFE6] hover:bg-[#FAF7F2]/10 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6"/></svg>
+        </a>
+        <a href="./patient.html" title="Bedside Camera Node" class="w-9 h-9 rounded-lg flex items-center justify-center text-[#F4EFE6]/70 hover:text-[#F4EFE6] hover:bg-[#FAF7F2]/10 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        </a>
+        <a href="./privacy.html" title="Privacy Architecture" class="w-9 h-9 rounded-lg flex items-center justify-center bg-[#FAF7F2] text-[#2C4650] shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </a>
+        <a href="./terms.html" title="Clinical Terms" class="w-9 h-9 rounded-lg flex items-center justify-center text-[#F4EFE6]/70 hover:text-[#F4EFE6] hover:bg-[#FAF7F2]/10 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </a>
+      </nav>
     </div>
+    <span class="font-['JetBrains_Mono'] text-[10px] tracking-widest text-[#F4EFE6]/50">B04</span>
+  </aside>
 
-    <header class="flex flex-col gap-2">
-      <h1 class="font-['Newsreader'] text-3xl font-semibold text-[#2C4650]">Edge Processing &amp; Patient Privacy Policy</h1>
-      <p class="font-['Inter'] text-sm text-[#2C4650]/80">Designed for non-verbal ICU and post-stroke telemetry environments.</p>
-    </header>
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col justify-between">
+    <main class="max-w-5xl w-full mx-auto px-6 py-8 sm:py-10 flex flex-col gap-6">
 
-    <section class="bg-[#FAF7F2] border border-[#E2DBD0] rounded-xl p-6 flex flex-col gap-4 font-['Inter'] text-sm leading-relaxed">
-      <h2 class="font-semibold text-base text-[#2C4650]">1. Local Client-Side Feature Extraction</h2>
-      <p>Facial landmarks, Action Unit intensities (AU4 brow furrow, AU20 mouth stretch), and audio RMS energy bursts are computed directly on the bedside browser node using WebAssembly and Web Audio APIs. Raw continuous video and microphone streams are never recorded to disk or transmitted to third-party cloud storage.</p>
+      <!-- Top Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2DBD0] pb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-md bg-[#2C4650] text-[#F4EFE6] font-['JetBrains_Mono'] text-[11px] font-medium tracking-wider uppercase">
+            Privacy Architecture
+          </span>
+          <span class="font-['JetBrains_Mono'] text-xs text-[#2C4650]/70">
+            PAINAD Protocol v2.4 · Bed 04
+          </span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <a href="./patient.html" class="px-3.5 py-1.5 rounded-lg border border-[#E2DBD0] bg-[#FAF7F2] text-[#2C4650] text-xs font-semibold hover:bg-[#E2DBD0]/50 transition-colors">
+            Bedside Camera Node
+          </a>
+          <a href="./index.html" class="px-3.5 py-1.5 rounded-lg bg-[#2C4650] text-[#F4EFE6] text-xs font-semibold hover:bg-[#8B1E29] transition-colors">
+            Back to Dashboard
+          </a>
+        </div>
+      </div>
 
-      <h2 class="font-semibold text-base text-[#2C4650]">2. Ephemeral Shift Telemetry</h2>
-      <p>Only structured 5-second PAINAD behavioral scores (0–10) and transient low-resolution verification frames are held in volatile ward memory for active nurse handoff review. Clearing or restarting the ward server purges all session telemetry.</p>
+      <!-- Hero Header -->
+      <header class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <h1 class="font-['Newsreader'] text-3xl sm:text-4xl font-semibold tracking-tight text-[#2C4650]">
+            Edge Processing &amp; Patient Privacy Policy
+          </h1>
+          <p class="text-sm text-[#2C4650]/80 leading-relaxed">
+            Built for non-verbal ICU and post-stroke telemetry. Raw audio and video never leave the bedside node for continuous recording—only structured behavioral signals are scored.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#E2DBD0] font-['JetBrains_Mono'] text-[11px] text-[#2C4650]">
+            <span class="w-2 h-2 rounded-full bg-[#C88A3B]"></span>
+            Zero Cloud Video
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#E2DBD0] font-['JetBrains_Mono'] text-[11px] text-[#2C4650]">
+            <span class="w-2 h-2 rounded-full bg-[#2C4650]"></span>
+            WebAssembly Edge
+          </span>
+        </div>
+      </header>
 
-      <h2 class="font-semibold text-base text-[#2C4650]">3. De-Identified Clinical Directives</h2>
-      <p>When generating caregiver guidance summaries or voice alerts, only anonymized behavioral observations (e.g., facial tension level and vocalization count) are processed—no patient names, medical record numbers, or biometric templates leave the local network.</p>
-    </section>
-  </main>
+      <!-- 3-Step Edge Data Pipeline -->
+      <section class="bg-[#FAF7F2] border border-[#E2DBD0] rounded-2xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-['Newsreader'] text-lg font-semibold text-[#2C4650]">Local-First Telemetry Pipeline</h2>
+          <span class="font-['JetBrains_Mono'] text-[11px] text-[#2C4650]/65 uppercase tracking-wider">3-Stage Isolation</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-[#F4EFE6]/70 border border-[#E2DBD0] p-4 flex flex-col gap-1.5">
+            <span class="font-['JetBrains_Mono'] text-[11px] font-bold text-[#C88A3B]">STAGE 01 · BROWSER EDGE</span>
+            <p class="font-semibold text-sm text-[#2C4650]">On-Device Feature Extraction</p>
+            <p class="text-xs text-[#2C4650]/75 leading-relaxed">MediaPipe WASM &amp; Web Audio compute AU4 brow furrow, AU20 mouth stretch, and RMS vocal bursts locally.</p>
+          </div>
+          <div class="rounded-xl bg-[#F4EFE6]/70 border border-[#E2DBD0] p-4 flex flex-col gap-1.5">
+            <span class="font-['JetBrains_Mono'] text-[11px] font-bold text-[#2C4650]">STAGE 02 · WARD MEMORY</span>
+            <p class="font-semibold text-sm text-[#2C4650]">Ephemeral 5s Scoring</p>
+            <p class="text-xs text-[#2C4650]/75 leading-relaxed">Only structured PAINAD vectors (0–10) and optional landmark-masked verification frames hit the local ward server.</p>
+          </div>
+          <div class="rounded-xl bg-[#F4EFE6]/70 border border-[#E2DBD0] p-4 flex flex-col gap-1.5">
+            <span class="font-['JetBrains_Mono'] text-[11px] font-bold text-[#8B1E29]">STAGE 03 · DIRECTIVES</span>
+            <p class="font-semibold text-sm text-[#2C4650]">De-Identified Caregiver Alerts</p>
+            <p class="text-xs text-[#2C4650]/75 leading-relaxed">Summaries and spoken alerts use anonymized behavioral cues only—no names, MRNs, or biometric templates.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detailed Policy Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="bg-[#FAF7F2] border border-[#E2DBD0] border-t-4 border-t-[#2C4650] rounded-2xl p-5 flex flex-col gap-2.5">
+          <span class="font-['JetBrains_Mono'] text-[11px] text-[#2C4650]/65">01 / EDGE COMPUTE</span>
+          <h3 class="font-['Newsreader'] text-xl font-semibold text-[#2C4650]">Local Feature Extraction</h3>
+          <p class="text-sm text-[#2C4650]/85 leading-relaxed">
+            Facial landmarks, Action Unit intensities (AU4 brow furrow, AU20 mouth stretch), and audio RMS energy bursts are computed directly on the bedside browser node using WebAssembly and Web Audio APIs. Raw continuous video and microphone streams are never recorded to disk.
+          </p>
+        </article>
+
+        <article class="bg-[#FAF7F2] border border-[#E2DBD0] border-t-4 border-t-[#C88A3B] rounded-2xl p-5 flex flex-col gap-2.5">
+          <span class="font-['JetBrains_Mono'] text-[11px] text-[#2C4650]/65">02 / VOLATILE STATE</span>
+          <h3 class="font-['Newsreader'] text-xl font-semibold text-[#2C4650]">Ephemeral Shift Telemetry</h3>
+          <p class="text-sm text-[#2C4650]/85 leading-relaxed">
+            Only structured 5-second PAINAD behavioral scores (0–10) and transient low-resolution verification frames are held in volatile ward memory for active nurse handoff review. Clearing or restarting the ward server purges all session telemetry.
+          </p>
+        </article>
+
+        <article class="bg-[#FAF7F2] border border-[#E2DBD0] border-t-4 border-t-[#8B1E29] rounded-2xl p-5 flex flex-col gap-2.5">
+          <span class="font-['JetBrains_Mono'] text-[11px] text-[#2C4650]/65">03 / ANONYMIZED AI</span>
+          <h3 class="font-['Newsreader'] text-xl font-semibold text-[#2C4650]">De-Identified Directives</h3>
+          <p class="text-sm text-[#2C4650]/85 leading-relaxed">
+            When generating caregiver guidance summaries or voice alerts, only anonymized behavioral observations (e.g., facial tension level and vocalization count) are processed—no patient names, medical record numbers, or biometric templates leave the local network.
+          </p>
+        </article>
+      </section>
+
+      <!-- Dark Highlight Banner -->
+      <section class="bg-[#2C4650] text-[#FAF7F2] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1 max-w-2xl">
+          <span class="font-['JetBrains_Mono'] text-[11px] uppercase tracking-wider text-[#C88A3B]">Landmarks-Only Privacy Mode Available</span>
+          <p class="text-sm text-[#FAF7F2]/90 leading-relaxed">
+            Enable <strong>Privacy Mode</strong> on the Bedside Camera Node to blur the raw feed and transmit only the MediaPipe facial landmark mesh to the caregiver station while keeping full PAINAD scoring active.
+          </p>
+        </div>
+        <a href="./patient.html" class="shrink-0 px-4 py-2.5 rounded-xl bg-[#C88A3B] text-[#FAF7F2] text-xs font-semibold hover:bg-[#B0653B] transition-colors text-center">
+          Open Camera Node
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl w-full mx-auto px-6 py-4 border-t border-[#E2DBD0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#2C4650]/70">
+      <span>Clinical Decision Support Prototype. Not a standalone medical device.</span>
+      <div class="flex items-center gap-4 font-['JetBrains_Mono'] text-[11px]">
+        <a href="./index.html" class="hover:text-[#2C4650]">Dashboard</a>
+        <a href="./terms.html" class="hover:text-[#2C4650]">Terms</a>
+        <span>PAINAD Protocol v2.4</span>
+      </div>
+    </footer>
+  </div>
+
 </body>
 </html>

@@ -7,6 +7,11 @@ import {
 const videoEl = document.getElementById("bedside-video");
 const pauseBtn = document.getElementById("pause-camera-btn");
 const pauseLabel = document.getElementById("pause-camera-label");
+const calibrateBtn = document.getElementById("calibrate-btn");
+const calibrateLabel = document.getElementById("calibrate-label");
+const calibrationBadge = document.getElementById("calibration-badge");
+const privacyBtn = document.getElementById("privacy-mode-btn");
+const privacyLabel = document.getElementById("privacy-mode-label");
 const recDot = document.getElementById("rec-dot");
 const recLabel = document.getElementById("rec-label");
 const statusHint = document.getElementById("camera-status-hint");
@@ -23,10 +28,31 @@ let audioContext = null;
 let analyser = null;
 let faceLandmarker = null;
 let isPaused = false;
+let isPrivacyMode = false;
+let latestLandmarks = null;
+let latestRms = 0;
+
+let baseline = {
+  active: false,
+  brow: 0,
+  eye: 0,
+  mouth: 0,
+  rms: 0.04,
+};
+
+let calibrationState = {
+  running: false,
+  endTime: 0,
+  samples: [],
+};
 
 let windowMetrics = {
   peakFacial: 0,
+  peakBrow: 0,
+  peakEye: 0,
+  peakMouth: 0,
   peakRestlessness: 0,
+  peakVocalDb: -60,
   moanBursts: 0,
   lastBurstTime: 0,
   prevNose: null,
@@ -34,7 +60,11 @@ let windowMetrics = {
 
 function resetWindowMetrics() {
   windowMetrics.peakFacial = 0;
+  windowMetrics.peakBrow = 0;
+  windowMetrics.peakEye = 0;
+  windowMetrics.peakMouth = 0;
   windowMetrics.peakRestlessness = 0;
+  windowMetrics.peakVocalDb = -60;
   windowMetrics.moanBursts = 0;
 }
 
@@ -85,9 +115,12 @@ function sampleAudio() {
     sumSq += buffer[i] * buffer[i];
   }
   const rms = Math.sqrt(sumSq / buffer.length);
+  latestRms = rms;
+  const db = 20 * Math.log10(Math.max(rms, 1e-4));
+  if (db > windowMetrics.peakVocalDb) windowMetrics.peakVocalDb = db;
 
   const now = performance.now();
-  if (rms > 0.04 && now - windowMetrics.lastBurstTime > 450) {
+  if (rms > baseline.rms && now - windowMetrics.lastBurstTime > 450) {
     windowMetrics.moanBursts += 1;
     windowMetrics.lastBurstTime = now;
   }
@@ -110,15 +143,35 @@ function processVideoFrame() {
           map[c.categoryName] = c.score;
         }
 
-        const brow = Math.max(map.browDownLeft || 0, map.browDownRight || 0);
-        const eye = Math.max(map.eyeSquintLeft || 0, map.eyeSquintRight || 0);
-        const mouth = Math.max(
-          map.mouthStretchLeft || 0,
-          map.mouthStretchRight || 0,
-          map.mouthUpperUpLeft || 0,
-          map.mouthUpperUpRight || 0
+        const rawBrow = Math.min(1, Math.max(map.browDownLeft || 0, map.browDownRight || 0) * 1.8);
+        const rawEye = Math.min(1, Math.max(map.eyeSquintLeft || 0, map.eyeSquintRight || 0) * 1.8);
+        const rawMouth = Math.min(
+          1,
+          Math.max(
+            map.mouthStretchLeft || 0,
+            map.mouthStretchRight || 0,
+            map.mouthUpperUpLeft || 0,
+            map.mouthUpperUpRight || 0
+          ) * 1.8
         );
 
+        if (calibrationState.running) {
+          const remaining = Math.max(0, Math.ceil((calibrationState.endTime - performance.now()) / 1000));
+          calibrationState.samples.push({ brow: rawBrow, eye: rawEye, mouth: rawMouth, rms: latestRms });
+          if (calibrateLabel) calibrateLabel.textContent = `Calibrating (${remaining}s)...`;
+          if (calibrationBadge) calibrationBadge.textContent = `CALIBRATING ${remaining}s`;
+          if (performance.now() >= calibrationState.endTime) {
+            finishCalibration();
+          }
+        }
+
+        const brow = baseline.active ? Math.max(0, rawBrow - baseline.brow) : rawBrow;
+        const eye = baseline.active ? Math.max(0, rawEye - baseline.eye) : rawEye;
+        const mouth = baseline.active ? Math.max(0, rawMouth - baseline.mouth) : rawMouth;
+
+        if (brow > windowMetrics.peakBrow) windowMetrics.peakBrow = brow;
+        if (eye > windowMetrics.peakEye) windowMetrics.peakEye = eye;
+        if (mouth > windowMetrics.peakMouth) windowMetrics.peakMouth = mouth;
         const facialScore = Math.max(brow, eye, mouth);
         if (facialScore > windowMetrics.peakFacial) {
           windowMetrics.peakFacial = facialScore;
@@ -126,6 +179,7 @@ function processVideoFrame() {
       }
 
       if (results.faceLandmarks && results.faceLandmarks.length > 0) {
+        latestLandmarks = results.faceLandmarks[0];
         const nose = results.faceLandmarks[0][1];
         if (windowMetrics.prevNose) {
           const dx = nose.x - windowMetrics.prevNose.x;
@@ -142,11 +196,63 @@ function processVideoFrame() {
   requestAnimationFrame(processVideoFrame);
 }
 
+function finishCalibration() {
+  calibrationState.running = false;
+  const n = calibrationState.samples.length || 1;
+  const sums = calibrationState.samples.reduce(
+    (acc, s) => ({
+      brow: acc.brow + s.brow,
+      eye: acc.eye + s.eye,
+      mouth: acc.mouth + s.mouth,
+      rms: acc.rms + s.rms,
+    }),
+    { brow: 0, eye: 0, mouth: 0, rms: 0 }
+  );
+  baseline = {
+    active: true,
+    brow: (sums.brow / n) * 0.9,
+    eye: (sums.eye / n) * 0.9,
+    mouth: (sums.mouth / n) * 0.9,
+    rms: Math.max(0.04, (sums.rms / n) * 1.6),
+  };
+  if (calibrateLabel) calibrateLabel.textContent = "Recalibrate Baseline (10s)";
+  if (calibrationBadge) {
+    calibrationBadge.textContent = "PERSONAL BASELINE ACTIVE";
+    calibrationBadge.className =
+      "absolute top-5 right-5 z-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-ochre-amber/90 backdrop-blur-sm text-alabaster-cream font-mono text-mono-sm tabular-nums";
+  }
+}
+
 function captureSnapshotBase64() {
   if (!videoEl || videoEl.readyState < 2 || videoEl.videoWidth === 0) {
     return null;
   }
-  snapCtx.drawImage(videoEl, 0, 0, snapCanvas.width, snapCanvas.height);
+  if (!isPrivacyMode) {
+    snapCtx.drawImage(videoEl, 0, 0, snapCanvas.width, snapCanvas.height);
+  } else {
+    snapCtx.fillStyle = "#182226";
+    snapCtx.fillRect(0, 0, snapCanvas.width, snapCanvas.height);
+    if (typeof snapCtx.filter !== "undefined") {
+      snapCtx.save();
+      snapCtx.filter = "blur(18px) brightness(0.4)";
+      snapCtx.drawImage(videoEl, 0, 0, snapCanvas.width, snapCanvas.height);
+      snapCtx.restore();
+    }
+    if (latestLandmarks) {
+      snapCtx.fillStyle = "#C88A3B";
+      for (let i = 0; i < latestLandmarks.length; i += 2) {
+        const lm = latestLandmarks[i];
+        snapCtx.beginPath();
+        snapCtx.arc(lm.x * snapCanvas.width, lm.y * snapCanvas.height, 1.5, 0, Math.PI * 2);
+        snapCtx.fill();
+      }
+    }
+    snapCtx.fillStyle = "rgba(44, 70, 80, 0.9)";
+    snapCtx.fillRect(12, snapCanvas.height - 34, 232, 22);
+    snapCtx.fillStyle = "#FAF7F2";
+    snapCtx.font = "11px monospace";
+    snapCtx.fillText("PRIVACY MODE · LANDMARKS ONLY", 20, snapCanvas.height - 19);
+  }
   const dataUrl = snapCanvas.toDataURL("image/jpeg", 0.65);
   return dataUrl.split(",")[1];
 }
@@ -235,26 +341,43 @@ function computePainadReading() {
   };
 }
 
+function buildFeatureWindow() {
+  return {
+    breathing_rate_bpm: 16.0,
+    labored_breathing_score: 0.0,
+    vocal_rms_db: Number(windowMetrics.peakVocalDb.toFixed(2)),
+    moan_cry_bursts: windowMetrics.moanBursts,
+    brow_furrow: Number(windowMetrics.peakBrow.toFixed(3)),
+    eye_squeeze: Number(windowMetrics.peakEye.toFixed(3)),
+    mouth_grimace: Number(windowMetrics.peakMouth.toFixed(3)),
+    head_restlessness: Number(windowMetrics.peakRestlessness.toFixed(3)),
+    body_tension: Number(Math.min(1, windowMetrics.peakRestlessness * 0.85).toFixed(3)),
+    soothing_response: "none",
+    snapshot_b64: captureSnapshotBase64(),
+  };
+}
+
 async function sendPainWindow() {
   if (isPaused) return;
-  const payload = computePainadReading();
+  const payload = buildFeatureWindow();
   resetWindowMetrics();
 
-  if (payload.snapshot_b64) {
-    liveChannel.postMessage({
-      type: "event_snapshot",
-      snapshot_b64: payload.snapshot_b64,
-      score: payload.total_score,
-      timestamp: new Date().toISOString(),
-    });
-  }
-
   try {
-    await fetch(`${API_BASE_URL}/api/pain-event`, {
+    const res = await fetch(`${API_BASE_URL}/api/score-features`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
+    const data = await res.json();
+    const score = data?.total_score ?? data?.event?.total_score ?? 0;
+    if (payload.snapshot_b64) {
+      liveChannel.postMessage({
+        type: "event_snapshot",
+        snapshot_b64: payload.snapshot_b64,
+        score,
+        timestamp: new Date().toISOString(),
+      });
+    }
   } catch (err) {
     // Silent retry
   }
@@ -303,6 +426,36 @@ if (pauseBtn) {
     recDot.className = isPaused
       ? "inline-block w-2.5 h-2.5 rounded-block bg-warm-sand"
       : "inline-block w-2.5 h-2.5 rounded-block bg-oxblood-crimson";
+  });
+}
+
+if (calibrateBtn) {
+  calibrateBtn.addEventListener("click", () => {
+    if (calibrationState.running) return;
+    calibrationState = {
+      running: true,
+      endTime: performance.now() + 10000,
+      samples: [],
+    };
+    if (calibrateLabel) calibrateLabel.textContent = "Calibrating (10s)...";
+    if (calibrationBadge) calibrationBadge.textContent = "CALIBRATING 10s";
+  });
+}
+
+if (privacyBtn) {
+  privacyBtn.addEventListener("click", () => {
+    isPrivacyMode = !isPrivacyMode;
+    if (videoEl) {
+      videoEl.classList.toggle("blur-xl", isPrivacyMode);
+      videoEl.classList.toggle("brightness-50", isPrivacyMode);
+    }
+    if (privacyLabel) {
+      privacyLabel.textContent = isPrivacyMode ? "Privacy Mode: On" : "Privacy Mode: Off";
+    }
+    privacyBtn.classList.toggle("bg-ochre-amber", isPrivacyMode);
+    privacyBtn.classList.toggle("text-alabaster-cream", isPrivacyMode);
+    privacyBtn.classList.toggle("bg-pure-ivory", !isPrivacyMode);
+    privacyBtn.classList.toggle("text-slate-petrol", !isPrivacyMode);
   });
 }
 

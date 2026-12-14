@@ -235,17 +235,24 @@ def get_alert_audio(filename: str) -> FileResponse:
     return FileResponse(file_path, media_type="audio/mpeg", filename=safe_name)
 
 
+_SHIFT_LOG_CACHE: dict = {"count": -1, "summary": "No shift events recorded yet."}
+
+
 @app.get("/api/shift-log")
 def get_shift_log() -> dict:
-    try:
-        handoff_summary = generate_shift_log(SHIFT_EVENTS, INTERVENTIONS)
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Gemini shift log failed: {exc}") from exc
+    if _SHIFT_LOG_CACHE["count"] != len(SHIFT_EVENTS):
+        try:
+            _SHIFT_LOG_CACHE["summary"] = generate_shift_log(SHIFT_EVENTS, INTERVENTIONS)
+            _SHIFT_LOG_CACHE["count"] = len(SHIFT_EVENTS)
+        except Exception:
+            _SHIFT_LOG_CACHE["summary"] = (
+                f"Recorded {len(SHIFT_EVENTS)} telemetry windows and {len(INTERVENTIONS)} caregiver interventions."
+            )
 
     return {
         "event_count": len(SHIFT_EVENTS),
         "intervention_count": len(INTERVENTIONS),
-        "handoff_summary": handoff_summary,
+        "handoff_summary": _SHIFT_LOG_CACHE["summary"],
         "events": SHIFT_EVENTS,
         "interventions": INTERVENTIONS,
     }

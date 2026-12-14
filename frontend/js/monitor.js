@@ -198,9 +198,10 @@ function renderTimelineChart(scores) {
   let polyPoints = [];
   let dotsMarkup = "";
 
+  const offset = 12 - points.length;
   points.forEach((val, idx) => {
     const clamped = Math.max(0, Math.min(10, Number(val) || 0));
-    const x = startX + idx * stepX;
+    const x = startX + (offset + idx) * stepX;
     const h = Math.max(4, clamped * scaleY);
     const y = baseY - h;
     const cx = x + 12;
@@ -230,7 +231,7 @@ function renderTimelineChart(scores) {
 function renderShiftLog(events) {
   if (!incidentLogBody || !Array.isArray(events) || events.length === 0) return;
 
-  const recent = events.slice(0, 4);
+  const recent = events.slice(-4).reverse();
   incidentLogBody.innerHTML = recent
     .map((ev) => {
       const timeStr = formatUtcTime(ev.timestamp);
@@ -271,7 +272,9 @@ async function pollLatest() {
 
     if (data.event) {
       const ev = data.event;
-      const isNewEvent = !latestEvent || latestEvent.id !== ev.id;
+      const evKey = ev.id || ev.timestamp;
+      const prevKey = latestEvent ? (latestEvent.id || latestEvent.timestamp) : null;
+      const isNewEvent = !latestEvent || prevKey !== evKey;
       latestEvent = ev;
 
       updateCompositeScore(ev.total_score, ev.timestamp);
@@ -292,9 +295,9 @@ async function pollLatest() {
         if (
           voiceAlertsArmed &&
           ev.total_score >= 4 &&
-          ev.id !== lastSpokenEventId
+          evKey !== lastSpokenEventId
         ) {
-          lastSpokenEventId = ev.id;
+          lastSpokenEventId = evKey;
           if (ackLabel) ackLabel.textContent = "Acknowledge Alert";
           playVoiceAlert(ev);
         }
@@ -315,8 +318,7 @@ async function pollShiftLog() {
       renderShiftLog(events);
       if (timelineHistory.length === 0) {
         timelineHistory = events
-          .slice(0, 12)
-          .reverse()
+          .slice(-12)
           .map((e) => e.total_score ?? 0);
         renderTimelineChart(timelineHistory);
       }

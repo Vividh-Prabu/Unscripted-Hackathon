@@ -76,6 +76,11 @@
         <span id="rec-label">REC · BED 04</span>
       </div>
 
+      <!-- Top-Right Baseline Status Pill -->
+      <div id="calibration-badge" class="absolute top-5 right-5 z-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-slate-petrol/90 backdrop-blur-sm text-alabaster-cream font-mono text-mono-sm tabular-nums">
+        <span>BASELINE: DEFAULT</span>
+      </div>
+
       <!-- Fallback Permission Prompt -->
       <p id="camera-status-hint" class="absolute z-10 px-4 text-center font-mono text-mono-sm text-alabaster-cream/80 pointer-events-none">
         Initializing bedside camera and audio sensors...
@@ -90,10 +95,20 @@
       </svg>
     </section>
 
-    <!-- Single 12px-Rounded Control Button Below Video Box -->
-    <button id="pause-camera-btn" type="button" class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-slate-petrol text-alabaster-cream font-label text-label-md transition-colors duration-150 hover:bg-oxblood-crimson focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-petrol">
-      <span id="pause-camera-label">Pause Camera</span>
-    </button>
+    <!-- Control Buttons Below Video Box -->
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <button id="calibrate-btn" type="button" class="inline-flex items-center justify-center px-5 py-3 rounded-md border border-slate-petrol bg-pure-ivory text-slate-petrol font-label text-label-md transition-colors duration-150 hover:bg-warm-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-petrol">
+        <span id="calibrate-label">Calibrate Baseline (10s)</span>
+      </button>
+
+      <button id="privacy-mode-btn" type="button" class="inline-flex items-center justify-center px-5 py-3 rounded-md border border-slate-petrol bg-pure-ivory text-slate-petrol font-label text-label-md transition-colors duration-150 hover:bg-warm-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-petrol">
+        <span id="privacy-mode-label">Privacy Mode: Off</span>
+      </button>
+
+      <button id="pause-camera-btn" type="button" class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-slate-petrol text-alabaster-cream font-label text-label-md transition-colors duration-150 hover:bg-oxblood-crimson focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-petrol">
+        <span id="pause-camera-label">Pause Camera</span>
+      </button>
+    </div>
 
   </main>
 
