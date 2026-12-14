@@ -206,8 +206,17 @@ def record_pain_event(reading: PainadReading, force_summary: bool = False) -> di
     if should_alert and (payload["total_score"] >= 4 or force_summary):
         try:
             caregiver_summary = summarize_pain_event(payload, failed_intervention=failed_intervention)
-        except Exception as exc:
-            raise HTTPException(status_code=500, detail=f"Gemini summary failed: {exc}") from exc
+        except Exception:
+            if failed_intervention:
+                caregiver_summary = (
+                    f"Persistent {payload['severity']} discomfort (score {payload['total_score']}/10) "
+                    f"despite {failed_intervention}. Reassess patient comfort, positioning, and airway."
+                )
+            else:
+                caregiver_summary = (
+                    f"{payload['severity'].capitalize()} discomfort detected (score {payload['total_score']}/10): "
+                    f"{payload['evidence']} Check patient posture, tight clothing, and bedside comfort."
+                )
 
         try:
             audio_file = synthesize_caregiver_alert(caregiver_summary)

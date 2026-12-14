@@ -61,12 +61,36 @@ def _score_via_adaption_api(features: dict[str, Any], model_id: str) -> dict[str
     resp = client.responses.create(
         model=model_id,
         instructions=(
-            "Return ONLY a strict JSON object with keys: breathing, negative_vocalization, "
-            "facial_expression, body_language, consolability, total_score, severity, evidence."
+            "Return ONLY a strict JSON object with keys: breathing (0-2 int), "
+            "negative_vocalization (0-2 int), facial_expression (0-2 int), "
+            "body_language (0-2 int), consolability (0-2 int, 0 when soothing_response is 'none'), "
+            "total_score (0-10 int), severity ('none'|'mild'|'moderate'|'severe'), "
+            "and evidence (a single concise string, NOT a list)."
         ),
         input=json.dumps(features),
     )
-    parsed = json.loads(resp.output_text.strip())
+    raw = resp.output_text.strip()
+    if raw.startswith("```"):
+        raw = raw.split("\n", 1)[-1].rsplit("```", 1)[0].strip()
+    parsed = json.loads(raw)
+    if isinstance(parsed.get("evidence"), list):
+        parsed["evidence"] = " ".join(str(x) for x in parsed["evidence"])
+    parsed["evidence"] = str(parsed.get("evidence", "Adaption PAINAD telemetry scored."))
+    for k in ("breathing", "negative_vocalization", "facial_expression", "body_language", "consolability"):
+        parsed[k] = max(0, min(2, int(parsed.get(k, 0))))
+    parsed["total_score"] = max(
+        0,
+        min(
+            10,
+            parsed["breathing"]
+            + parsed["negative_vocalization"]
+            + parsed["facial_expression"]
+            + parsed["body_language"]
+            + parsed["consolability"],
+        ),
+    )
+    total = parsed["total_score"]
+    parsed["severity"] = "none" if total == 0 else ("mild" if total <= 3 else ("moderate" if total <= 6 else "severe"))
     parsed["scorer_source"] = f"adaption_api:{model_id}"
     return parsed
 
